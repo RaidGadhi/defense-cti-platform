@@ -1,0 +1,60 @@
+{
+  "type": "bundle",
+  "id": "bundle--0c874171-0704-4947-96e0-fe776bb5f4e5",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1f70e364-3b0a-44b0-b422-5ff117157d1c",
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "name": "Synthetic IOC-001",
+      "description": "Training-only reserved indicator. Not operational threat intelligence.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'telemetry-sync.example']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 80
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2b70d10d-6585-4e90-afb3-d1a00b328e5a",
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "name": "Synthetic IOC-002",
+      "description": "Training-only reserved indicator. Not operational threat intelligence.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '203.0.113.77']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 85
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--65ef94da-f704-464f-904b-904689d2a80f",
+      "created": "2026-12-01T00:00:00Z",
+      "modified": "2026-12-01T00:00:00Z",
+      "name": "Synthetic IOC-003",
+      "description": "Training-only reserved indicator. Not operational threat intelligence.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'review-only.example']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 40
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+rule,host,ts,technique,evidence,reason,source_confidence
+AUTH-01,WS-01,2026-12-15T09:05:00Z,T1078,E001;E002;E003;E004,"At least 3 failures followed by success for same host, user and source in 10 minutes",
+HOST-01,WS-01,2026-12-15T09:09:00Z,T1059.001,E005,PowerShell encoded-command flag observed; execution intent unknown,
+NET-01,WS-01,2026-12-15T09:13:00Z,T1071.001,E006,"Web traffic matched lab indicator(s): IOC-001, IOC-002",85
+HOST-01,WS-02,2026-12-15T09:20:00Z,T1059.001,E007,PowerShell encoded-command flag observed; execution intent unknown,
+NET-01,WS-03,2026-12-15T09:22:00Z,T1071.001,E008,Web traffic matched lab indicator(s): IOC-003,40

@@ -1,0 +1,28 @@
+[
+  {
+    "host": "WS-01",
+    "role": "fictional administrative workstation",
+    "criticality": "high",
+    "reported_cves": []
+  },
+  {
+    "host": "WS-02",
+    "role": "fictional support workstation",
+    "criticality": "medium",
+    "reported_cves": []
+  },
+  {
+    "host": "APP-01",
+    "role": "fictional records application",
+    "criticality": "critical",
+    "reported_cves": [
+      "CVE-2021-44228"
+    ]
+  },
+  {
+    "host": "WS-03",
+    "role": "fictional training workstation",
+    "criticality": "low",
+    "reported_cves": []
+  }
+]

@@ -1,0 +1,69 @@
+{"id": "E001", "ts": "2026-12-15T09:00:00Z", "host": "WS-01", "kind": "auth", "user": "lab-user", "src_ip": "192.0.2.44", "outcome": "failure"}
+{"id": "E002", "ts": "2026-12-15T09:02:00Z", "host": "WS-01", "kind": "auth", "user": "lab-user", "src_ip": "192.0.2.44", "outcome": "failure"}
+{"id": "E003", "ts": "2026-12-15T09:04:00Z", "host": "WS-01", "kind": "auth", "user": "lab-user", "src_ip": "192.0.2.44", "outcome": "failure"}
+{"id": "E004", "ts": "2026-12-15T09:05:00Z", "host": "WS-01", "kind": "auth", "user": "lab-user", "src_ip": "192.0.2.44", "outcome": "success"}
+{"id": "E005", "ts": "2026-12-15T09:09:00Z", "host": "WS-01", "kind": "process", "image": "powershell.exe", "encoded_command": true, "context": "synthetic event; no command payload"}
+{"id": "E006", "ts": "2026-12-15T09:13:00Z", "host": "WS-01", "kind": "network", "domain": "Telemetry-Sync.Example.", "dest_ip": "203.0.113.77", "protocol": "https"}
+{"id": "E007", "ts": "2026-12-15T09:20:00Z", "host": "WS-02", "kind": "process", "image": "powershell.exe", "encoded_command": true, "context": "possible approved maintenance; verify ticket"}
+{"id": "E008", "ts": "2026-12-15T09:22:00Z", "host": "WS-03", "kind": "network", "domain": "review-only.example", "dest_ip": "198.51.100.19", "protocol": "https"}
+{"id": "E009", "ts": "2026-12-15T09:24:00Z", "host": "WS-03", "kind": "network", "domain": "retired.example", "dest_ip": "198.51.100.20", "protocol": "https"}
+{"id": "E010", "ts": "2026-12-15T09:30:00Z", "host": "WS-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E011", "ts": "2026-12-15T09:31:00Z", "host": "WS-02", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E012", "ts": "2026-12-15T09:32:00Z", "host": "WS-03", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E013", "ts": "2026-12-15T09:33:00Z", "host": "APP-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E014", "ts": "2026-12-15T09:34:00Z", "host": "WS-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E015", "ts": "2026-12-15T09:35:00Z", "host": "WS-02", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E016", "ts": "2026-12-15T09:36:00Z", "host": "WS-03", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E017", "ts": "2026-12-15T09:37:00Z", "host": "APP-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E018", "ts": "2026-12-15T09:38:00Z", "host": "WS-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E019", "ts": "2026-12-15T09:39:00Z", "host": "WS-02", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E020", "ts": "2026-12-15T09:40:00Z", "host": "WS-03", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E021", "ts": "2026-12-15T09:41:00Z", "host": "APP-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E022", "ts": "2026-12-15T09:42:00Z", "host": "WS-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E023", "ts": "2026-12-15T09:43:00Z", "host": "WS-02", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E024", "ts": "2026-12-15T09:44:00Z", "host": "WS-03", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E025", "ts": "2026-12-15T09:45:00Z", "host": "APP-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E026", "ts": "2026-12-15T09:46:00Z", "host": "WS-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E027", "ts": "2026-12-15T09:47:00Z", "host": "WS-02", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E028", "ts": "2026-12-15T09:48:00Z", "host": "WS-03", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E029", "ts": "2026-12-15T09:49:00Z", "host": "APP-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E030", "ts": "2026-12-15T09:50:00Z", "host": "WS-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E031", "ts": "2026-12-15T09:51:00Z", "host": "WS-02", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E032", "ts": "2026-12-15T09:52:00Z", "host": "WS-03", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E033", "ts": "2026-12-15T09:53:00Z", "host": "APP-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E034", "ts": "2026-12-15T09:54:00Z", "host": "WS-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E035", "ts": "2026-12-15T09:55:00Z", "host": "WS-02", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E036", "ts": "2026-12-15T09:56:00Z", "host": "WS-03", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E037", "ts": "2026-12-15T09:57:00Z", "host": "APP-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E038", "ts": "2026-12-15T09:58:00Z", "host": "WS-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E039", "ts": "2026-12-15T09:59:00Z", "host": "WS-02", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E040", "ts": "2026-12-15T10:00:00Z", "host": "WS-03", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E041", "ts": "2026-12-15T10:01:00Z", "host": "APP-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E042", "ts": "2026-12-15T10:02:00Z", "host": "WS-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E043", "ts": "2026-12-15T10:03:00Z", "host": "WS-02", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E044", "ts": "2026-12-15T10:04:00Z", "host": "WS-03", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E045", "ts": "2026-12-15T10:05:00Z", "host": "APP-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E046", "ts": "2026-12-15T10:06:00Z", "host": "WS-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E047", "ts": "2026-12-15T10:07:00Z", "host": "WS-02", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E048", "ts": "2026-12-15T10:08:00Z", "host": "WS-03", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E049", "ts": "2026-12-15T10:09:00Z", "host": "APP-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E050", "ts": "2026-12-15T10:10:00Z", "host": "WS-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E051", "ts": "2026-12-15T10:11:00Z", "host": "WS-02", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E052", "ts": "2026-12-15T10:12:00Z", "host": "WS-03", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E053", "ts": "2026-12-15T10:13:00Z", "host": "APP-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E054", "ts": "2026-12-15T10:14:00Z", "host": "WS-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E055", "ts": "2026-12-15T10:15:00Z", "host": "WS-02", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E056", "ts": "2026-12-15T10:16:00Z", "host": "WS-03", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E057", "ts": "2026-12-15T10:17:00Z", "host": "APP-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E058", "ts": "2026-12-15T10:18:00Z", "host": "WS-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E059", "ts": "2026-12-15T10:19:00Z", "host": "WS-02", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E060", "ts": "2026-12-15T10:20:00Z", "host": "WS-03", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E061", "ts": "2026-12-15T10:21:00Z", "host": "APP-01", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E062", "ts": "2026-12-15T10:22:00Z", "host": "WS-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E063", "ts": "2026-12-15T10:23:00Z", "host": "WS-02", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E064", "ts": "2026-12-15T10:24:00Z", "host": "WS-03", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E065", "ts": "2026-12-15T10:25:00Z", "host": "APP-01", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E066", "ts": "2026-12-15T10:26:00Z", "host": "WS-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}
+{"id": "E067", "ts": "2026-12-15T10:27:00Z", "host": "WS-02", "kind": "auth", "user": "routine-user", "src_ip": "192.0.2.12", "outcome": "success"}
+{"id": "E068", "ts": "2026-12-15T10:28:00Z", "host": "WS-03", "kind": "process", "image": "notepad.exe", "encoded_command": false}
+{"id": "E069", "ts": "2026-12-15T10:29:00Z", "host": "APP-01", "kind": "network", "domain": "intranet.example", "dest_ip": "192.0.2.20", "protocol": "https"}

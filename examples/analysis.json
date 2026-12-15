@@ -1,0 +1,812 @@
+{
+  "as_of": "2026-12-15T12:00:00Z",
+  "dataset": "synthetic lab / public KEV excerpt",
+  "metrics": {
+    "events": 69,
+    "active_indicators": 3,
+    "expired_or_future_indicators": 1,
+    "ioc_matches": 3,
+    "alerts": 5,
+    "cases": 3,
+    "high_priority_cases": 1,
+    "kev_inventory_matches": 1
+  },
+  "cases": [
+    {
+      "id": "CASE-001",
+      "host": "WS-01",
+      "severity": "high",
+      "assessment": "suspected compromise; validate before containment",
+      "confidence": "moderate",
+      "criticality": "high",
+      "alert_count": 3,
+      "techniques": [
+        "T1059.001",
+        "T1071.001",
+        "T1078"
+      ],
+      "evidence": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006"
+      ],
+      "correlated": true
+    },
+    {
+      "id": "CASE-002",
+      "host": "WS-02",
+      "severity": "low",
+      "assessment": "isolated signal; triage only",
+      "confidence": "low",
+      "criticality": "medium",
+      "alert_count": 1,
+      "techniques": [
+        "T1059.001"
+      ],
+      "evidence": [
+        "E007"
+      ],
+      "correlated": false
+    },
+    {
+      "id": "CASE-003",
+      "host": "WS-03",
+      "severity": "low",
+      "assessment": "isolated signal; triage only",
+      "confidence": "low",
+      "criticality": "low",
+      "alert_count": 1,
+      "techniques": [
+        "T1071.001"
+      ],
+      "evidence": [
+        "E008"
+      ],
+      "correlated": false
+    }
+  ],
+  "alerts": [
+    {
+      "rule": "AUTH-01",
+      "host": "WS-01",
+      "ts": "2026-12-15T09:05:00Z",
+      "technique": "T1078",
+      "evidence": [
+        "E001",
+        "E002",
+        "E003",
+        "E004"
+      ],
+      "reason": "At least 3 failures followed by success for same host, user and source in 10 minutes"
+    },
+    {
+      "rule": "HOST-01",
+      "host": "WS-01",
+      "ts": "2026-12-15T09:09:00Z",
+      "technique": "T1059.001",
+      "evidence": [
+        "E005"
+      ],
+      "reason": "PowerShell encoded-command flag observed; execution intent unknown"
+    },
+    {
+      "rule": "NET-01",
+      "host": "WS-01",
+      "ts": "2026-12-15T09:13:00Z",
+      "technique": "T1071.001",
+      "evidence": [
+        "E006"
+      ],
+      "reason": "Web traffic matched lab indicator(s): IOC-001, IOC-002",
+      "source_confidence": 85
+    },
+    {
+      "rule": "HOST-01",
+      "host": "WS-02",
+      "ts": "2026-12-15T09:20:00Z",
+      "technique": "T1059.001",
+      "evidence": [
+        "E007"
+      ],
+      "reason": "PowerShell encoded-command flag observed; execution intent unknown"
+    },
+    {
+      "rule": "NET-01",
+      "host": "WS-03",
+      "ts": "2026-12-15T09:22:00Z",
+      "technique": "T1071.001",
+      "evidence": [
+        "E008"
+      ],
+      "reason": "Web traffic matched lab indicator(s): IOC-003",
+      "source_confidence": 40
+    }
+  ],
+  "matches": [
+    {
+      "event": "E006",
+      "host": "WS-01",
+      "indicator": "IOC-001",
+      "value": "telemetry-sync.example",
+      "confidence": 80
+    },
+    {
+      "event": "E006",
+      "host": "WS-01",
+      "indicator": "IOC-002",
+      "value": "203.0.113.77",
+      "confidence": 85
+    },
+    {
+      "event": "E008",
+      "host": "WS-03",
+      "indicator": "IOC-003",
+      "value": "review-only.example",
+      "confidence": 40
+    }
+  ],
+  "excluded_indicators": [
+    {
+      "id": "IOC-004",
+      "reason": "outside validity window"
+    }
+  ],
+  "exposures": [
+    {
+      "host": "APP-01",
+      "cve": "CVE-2021-44228",
+      "criticality": "critical",
+      "vendor": "Apache",
+      "product": "Log4j2",
+      "action": "Apply available updates or remove affected assets; follow vendor and CISA guidance.",
+      "source": "CISA KEV excerpt",
+      "status": "inventory match; verify affected version"
+    }
+  ],
+  "events": [
+    {
+      "id": "E001",
+      "ts": "2026-12-15T09:00:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "lab-user",
+      "src_ip": "192.0.2.44",
+      "outcome": "failure"
+    },
+    {
+      "id": "E002",
+      "ts": "2026-12-15T09:02:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "lab-user",
+      "src_ip": "192.0.2.44",
+      "outcome": "failure"
+    },
+    {
+      "id": "E003",
+      "ts": "2026-12-15T09:04:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "lab-user",
+      "src_ip": "192.0.2.44",
+      "outcome": "failure"
+    },
+    {
+      "id": "E004",
+      "ts": "2026-12-15T09:05:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "lab-user",
+      "src_ip": "192.0.2.44",
+      "outcome": "success"
+    },
+    {
+      "id": "E005",
+      "ts": "2026-12-15T09:09:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "powershell.exe",
+      "encoded_command": true,
+      "context": "synthetic event; no command payload"
+    },
+    {
+      "id": "E006",
+      "ts": "2026-12-15T09:13:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "Telemetry-Sync.Example.",
+      "dest_ip": "203.0.113.77",
+      "protocol": "https"
+    },
+    {
+      "id": "E007",
+      "ts": "2026-12-15T09:20:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "powershell.exe",
+      "encoded_command": true,
+      "context": "possible approved maintenance; verify ticket"
+    },
+    {
+      "id": "E008",
+      "ts": "2026-12-15T09:22:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "review-only.example",
+      "dest_ip": "198.51.100.19",
+      "protocol": "https"
+    },
+    {
+      "id": "E009",
+      "ts": "2026-12-15T09:24:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "retired.example",
+      "dest_ip": "198.51.100.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E010",
+      "ts": "2026-12-15T09:30:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E011",
+      "ts": "2026-12-15T09:31:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E012",
+      "ts": "2026-12-15T09:32:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E013",
+      "ts": "2026-12-15T09:33:00Z",
+      "host": "APP-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E014",
+      "ts": "2026-12-15T09:34:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E015",
+      "ts": "2026-12-15T09:35:00Z",
+      "host": "WS-02",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E016",
+      "ts": "2026-12-15T09:36:00Z",
+      "host": "WS-03",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E017",
+      "ts": "2026-12-15T09:37:00Z",
+      "host": "APP-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E018",
+      "ts": "2026-12-15T09:38:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E019",
+      "ts": "2026-12-15T09:39:00Z",
+      "host": "WS-02",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E020",
+      "ts": "2026-12-15T09:40:00Z",
+      "host": "WS-03",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E021",
+      "ts": "2026-12-15T09:41:00Z",
+      "host": "APP-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E022",
+      "ts": "2026-12-15T09:42:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E023",
+      "ts": "2026-12-15T09:43:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E024",
+      "ts": "2026-12-15T09:44:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E025",
+      "ts": "2026-12-15T09:45:00Z",
+      "host": "APP-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E026",
+      "ts": "2026-12-15T09:46:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E027",
+      "ts": "2026-12-15T09:47:00Z",
+      "host": "WS-02",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E028",
+      "ts": "2026-12-15T09:48:00Z",
+      "host": "WS-03",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E029",
+      "ts": "2026-12-15T09:49:00Z",
+      "host": "APP-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E030",
+      "ts": "2026-12-15T09:50:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E031",
+      "ts": "2026-12-15T09:51:00Z",
+      "host": "WS-02",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E032",
+      "ts": "2026-12-15T09:52:00Z",
+      "host": "WS-03",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E033",
+      "ts": "2026-12-15T09:53:00Z",
+      "host": "APP-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E034",
+      "ts": "2026-12-15T09:54:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E035",
+      "ts": "2026-12-15T09:55:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E036",
+      "ts": "2026-12-15T09:56:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E037",
+      "ts": "2026-12-15T09:57:00Z",
+      "host": "APP-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E038",
+      "ts": "2026-12-15T09:58:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E039",
+      "ts": "2026-12-15T09:59:00Z",
+      "host": "WS-02",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E040",
+      "ts": "2026-12-15T10:00:00Z",
+      "host": "WS-03",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E041",
+      "ts": "2026-12-15T10:01:00Z",
+      "host": "APP-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E042",
+      "ts": "2026-12-15T10:02:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E043",
+      "ts": "2026-12-15T10:03:00Z",
+      "host": "WS-02",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E044",
+      "ts": "2026-12-15T10:04:00Z",
+      "host": "WS-03",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E045",
+      "ts": "2026-12-15T10:05:00Z",
+      "host": "APP-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E046",
+      "ts": "2026-12-15T10:06:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E047",
+      "ts": "2026-12-15T10:07:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E048",
+      "ts": "2026-12-15T10:08:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E049",
+      "ts": "2026-12-15T10:09:00Z",
+      "host": "APP-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E050",
+      "ts": "2026-12-15T10:10:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E051",
+      "ts": "2026-12-15T10:11:00Z",
+      "host": "WS-02",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E052",
+      "ts": "2026-12-15T10:12:00Z",
+      "host": "WS-03",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E053",
+      "ts": "2026-12-15T10:13:00Z",
+      "host": "APP-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E054",
+      "ts": "2026-12-15T10:14:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E055",
+      "ts": "2026-12-15T10:15:00Z",
+      "host": "WS-02",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E056",
+      "ts": "2026-12-15T10:16:00Z",
+      "host": "WS-03",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E057",
+      "ts": "2026-12-15T10:17:00Z",
+      "host": "APP-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E058",
+      "ts": "2026-12-15T10:18:00Z",
+      "host": "WS-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E059",
+      "ts": "2026-12-15T10:19:00Z",
+      "host": "WS-02",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E060",
+      "ts": "2026-12-15T10:20:00Z",
+      "host": "WS-03",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E061",
+      "ts": "2026-12-15T10:21:00Z",
+      "host": "APP-01",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E062",
+      "ts": "2026-12-15T10:22:00Z",
+      "host": "WS-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E063",
+      "ts": "2026-12-15T10:23:00Z",
+      "host": "WS-02",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E064",
+      "ts": "2026-12-15T10:24:00Z",
+      "host": "WS-03",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E065",
+      "ts": "2026-12-15T10:25:00Z",
+      "host": "APP-01",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E066",
+      "ts": "2026-12-15T10:26:00Z",
+      "host": "WS-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    },
+    {
+      "id": "E067",
+      "ts": "2026-12-15T10:27:00Z",
+      "host": "WS-02",
+      "kind": "auth",
+      "user": "routine-user",
+      "src_ip": "192.0.2.12",
+      "outcome": "success"
+    },
+    {
+      "id": "E068",
+      "ts": "2026-12-15T10:28:00Z",
+      "host": "WS-03",
+      "kind": "process",
+      "image": "notepad.exe",
+      "encoded_command": false
+    },
+    {
+      "id": "E069",
+      "ts": "2026-12-15T10:29:00Z",
+      "host": "APP-01",
+      "kind": "network",
+      "domain": "intranet.example",
+      "dest_ip": "192.0.2.20",
+      "protocol": "https"
+    }
+  ],
+  "attack": {
+    "T1078": 1,
+    "T1059.001": 2,
+    "T1071.001": 2
+  },
+  "indicators": [
+    {
+      "source": "Synthetic analyst exercise / LAB-FEED-01",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 80,
+      "id": "IOC-001",
+      "type": "domain-name",
+      "value": "telemetry-sync.example"
+    },
+    {
+      "source": "Synthetic analyst exercise / LAB-FEED-01",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 85,
+      "id": "IOC-002",
+      "type": "ipv4-addr",
+      "value": "203.0.113.77"
+    },
+    {
+      "source": "Synthetic analyst exercise / LAB-FEED-01",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "confidence": 40,
+      "id": "IOC-003",
+      "type": "domain-name",
+      "value": "review-only.example"
+    }
+  ],
+  "provenance": {
+    "assets.json": "0aa5ff94f7a0d2d1895ddb0a30249146b96e8cdc8b344c29573638d5a7248f9a",
+    "events.jsonl": "99b76db0b7d5444462b392e5f52541b7b812508e2efe049563c643df5d8896f1",
+    "indicators.json": "140975f00f736e868eaedb4fa61580b0815d36f5cb6b7beb4c7e305a4591f958",
+    "kev_snapshot.json": "93a268c7bc442aff2af9850c05a3a5bcc47596ed0cb8a4c6962725553fe23cd4"
+  }
+}

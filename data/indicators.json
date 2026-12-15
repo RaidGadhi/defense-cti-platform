@@ -1,0 +1,38 @@
+[
+  {
+    "source": "Synthetic analyst exercise / LAB-FEED-01",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_until": "2027-01-01T00:00:00Z",
+    "confidence": 80,
+    "id": "IOC-001",
+    "type": "domain-name",
+    "value": "telemetry-sync.example"
+  },
+  {
+    "source": "Synthetic analyst exercise / LAB-FEED-01",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_until": "2027-01-01T00:00:00Z",
+    "confidence": 85,
+    "id": "IOC-002",
+    "type": "ipv4-addr",
+    "value": "203.0.113.77"
+  },
+  {
+    "source": "Synthetic analyst exercise / LAB-FEED-01",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_until": "2027-01-01T00:00:00Z",
+    "confidence": 40,
+    "id": "IOC-003",
+    "type": "domain-name",
+    "value": "review-only.example"
+  },
+  {
+    "source": "Synthetic analyst exercise / LAB-FEED-01",
+    "valid_from": "2026-12-01T00:00:00Z",
+    "valid_until": "2026-12-10T00:00:00Z",
+    "confidence": 80,
+    "id": "IOC-004",
+    "type": "domain-name",
+    "value": "retired.example"
+  }
+]

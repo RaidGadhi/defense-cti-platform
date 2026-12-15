@@ -1,0 +1,25 @@
+{
+  "name": "Synthetic alert coverage",
+  "versions": {
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Observed candidate technique mappings; not proof of adversary behavior.",
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "score": 2,
+      "comment": "PowerShell"
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 2,
+      "comment": "Web Protocols"
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 1,
+      "comment": "Valid Accounts"
+    }
+  ]
+}
